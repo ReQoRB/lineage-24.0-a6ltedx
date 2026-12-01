@@ -1,0 +1,45 @@
+diff --git a/libs/hwui/jni/Bitmap.cpp b/libs/hwui/jni/Bitmap.cpp
+index 2a6ab641be21..46662483ff6d 100644
+--- a/libs/hwui/jni/Bitmap.cpp
++++ b/libs/hwui/jni/Bitmap.cpp
+@@ -944,6 +944,27 @@ static jobject Bitmap_createFromParcel(JNIEnv* env, jobject, jobject parcel) {
+                 void* addr = mmap(nullptr, size, flags, MAP_SHARED, fd.get(), 0);
+                 if (addr == MAP_FAILED) {
+                     const int err = errno;
++                    void* ro = mmap(nullptr, size, PROT_READ, MAP_SHARED, fd.get(), 0);
++                    if (ro == MAP_FAILED) ro = mmap(nullptr, size, PROT_READ, MAP_PRIVATE, fd.get(), 0);
++                    if (ro != MAP_FAILED) {
++                        nativeBitmap = Bitmap::allocateHeapBitmap(allocationSize, imageInfo, rowBytes);
++                        if (nativeBitmap) { memcpy(nativeBitmap->pixels(), ro, allocationSize); munmap(ro, size); return STATUS_OK; }
++                        munmap(ro, size);
++                    } else {
++                        nativeBitmap = Bitmap::allocateHeapBitmap(allocationSize, imageInfo, rowBytes);
++                        if (nativeBitmap) {
++                            size_t off = 0;
++                            char* dst = reinterpret_cast<char*>(nativeBitmap->pixels());
++                            while (off < allocationSize) {
++                                ssize_t n = pread(fd.get(), dst + off, allocationSize - off, static_cast<off_t>(off));
++                                if (n < 0 && errno == EINTR) continue;
++                                if (n <= 0) break;
++                                off += static_cast<size_t>(n);
++                            }
++                            if (off == allocationSize) return STATUS_OK;
++                            nativeBitmap.reset();
++                        }
++                    }
+                     ALOGW("mmap failed, error %d (%s)", err, strerror(err));
+                     return STATUS_NO_MEMORY;
+                 }
+diff --git a/services/core/java/com/android/server/security/advancedprotection/AdvancedProtectionConfigLoader.java b/services/core/java/com/android/server/security/advancedprotection/AdvancedProtectionConfigLoader.java
+index d2eb8e8fb5a3..56ca250825e2 100644
+--- a/services/core/java/com/android/server/security/advancedprotection/AdvancedProtectionConfigLoader.java
++++ b/services/core/java/com/android/server/security/advancedprotection/AdvancedProtectionConfigLoader.java
+@@ -131,7 +131,7 @@ public class AdvancedProtectionConfigLoader {
+         }
+         Boolean featureFlagValue = AconfigFlags.getInstance().getFlagValue(featureFlag);
+         if (featureFlagValue == null) {
+-            throw new IllegalArgumentException("Invalid feature flag: " + featureFlag);
++            { android.util.Slog.w("AdvancedProtectionConfig", "Skipping unavailable feature flag"); return false; }
+         }
+         return negated ? !featureFlagValue : featureFlagValue;
+     }
