@@ -24,9 +24,6 @@
 | **Manifest & Patches** | [`local_manifests/a6ltedx.xml`](local_manifests/a6ltedx.xml) &bull; [`patches/`](patches/) &bull; [`apply_patches.sh`](patches/apply_patches.sh) |
 | **GApps EROFS Fix** | [`tools/a6ltedx-mindthegapps17-erofs-fix/`](tools/a6ltedx-mindthegapps17-erofs-fix/) |
 
-> [!NOTE]
-> Hardware target is **SM-A600G (`a6ltedx`)**. For Exynos 7870 tree unification, builds are compiled under the unified `a6lte` lunch target (`TARGET_OTA_ASSERT_DEVICE := a6lte,a6ltedx`).
-
 ### Reproducing the Build
 
 ~~~bash
