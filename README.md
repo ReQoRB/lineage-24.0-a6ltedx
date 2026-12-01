@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://xdaforums.com/proxy.php?image=https%3A%2F%2Fi.imgur.com%2Fk5tUT1V.png__LOGO__hash=d45b54ad50fa2c2489fe487632e77e5f" width="180" alt="LineageOS" />
+  <img src="https://i.imgur.com/k5tUT1V.png" width="180" alt="LineageOS" />
 </p>
 
 <h3 align="center">LineageOS 24.0 &bull; Samsung Galaxy A6 (2018)</h3>
