@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://i.imgur.com/k5tUT1V.png" width="180" alt="LineageOS" />
+  <img src="https://i.imgur.com/k5tUT1V.png" width="240" alt="LineageOS" />
 </p>
 
 <h3 align="center">LineageOS 24.0 &bull; Samsung Galaxy A6 (2018)</h3>
@@ -7,7 +7,6 @@
 <p align="center">
   <code>Android 17</code> &bull;
   <code>Linux 3.18.140</code> &bull;
-  <code>SM-A600G (a6ltedx)</code> &bull;
   <code>SELinux Enforcing</code>
 </p>
 
