@@ -57,7 +57,6 @@ repo sync -c -j$(nproc --all) --no-clone-bundle --no-tags
 
 #### 3. Apply Required Source Patches
 ```bash
-rm -rf /tmp/lineage-24.0-a6ltedx
 git clone https://github.com/ReQoRB/lineage-24.0-a6ltedx.git /tmp/lineage-24.0-a6ltedx
 bash /tmp/lineage-24.0-a6ltedx/patches/apply_patches.sh "$PWD"
 ```
