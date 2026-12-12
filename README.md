@@ -17,7 +17,7 @@
 | Parameter | Specification |
 | :--- | :--- |
 | **Device** | Samsung Galaxy A6 (2018) (`SM-A600G`) |
-| **Codename / Target** | `a6ltedx` (`a6lte`) |
+| **Codename / Target** | `a6ltedx` / `a6lte` |
 | **Platform** | Samsung Exynos 7870 (`universal7870`) |
 | **LineageOS Version** | `lineage-24.0` (Android 17) |
 | **Kernel Version** | Linux `3.18.140` (GPLv2) |
