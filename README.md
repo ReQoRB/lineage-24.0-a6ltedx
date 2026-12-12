@@ -44,21 +44,22 @@
 #### 1. Initialize LineageOS Source
 ```bash
 mkdir -p ~/lineage && cd ~/lineage
-repo init -u [https://github.com/LineageOS/android.git](https://github.com/LineageOS/android.git) -b lineage-24.0 --git-lfs
+repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
 ```
 
 #### 2. Configure Local Manifest & Sync Repositories
 ```bash
 mkdir -p .repo/local_manifests
-curl -fsSL [https://raw.githubusercontent.com/ReQoRB/lineage-24.0-a6ltedx/main/local_manifests/a6ltedx.xml](https://raw.githubusercontent.com/ReQoRB/lineage-24.0-a6ltedx/main/local_manifests/a6ltedx.xml) \
+curl -fsSL https://raw.githubusercontent.com/ReQoRB/lineage-24.0-a6ltedx/main/local_manifests/a6ltedx.xml \
   -o .repo/local_manifests/a6ltedx.xml
 repo sync -c -j$(nproc --all) --no-clone-bundle --no-tags
 ```
 
 #### 3. Apply Required Source Patches
 ```bash
-git clone [https://github.com/ReQoRB/lineage-24.0-a6ltedx.git](https://github.com/ReQoRB/lineage-24.0-a6ltedx.git) /tmp/lineage-24.0-a6ltedx
-/tmp/lineage-24.0-a6ltedx/patches/apply_patches.sh "$PWD"
+rm -rf /tmp/lineage-24.0-a6ltedx
+git clone https://github.com/ReQoRB/lineage-24.0-a6ltedx.git /tmp/lineage-24.0-a6ltedx
+bash /tmp/lineage-24.0-a6ltedx/patches/apply_patches.sh "$PWD"
 ```
 
 #### 4. Start the Build
@@ -74,5 +75,3 @@ mka bacon
 
 > [!IMPORTANT]
 > MindTheGapps 17.0 ships Google Play Services inside an EROFS APEX that Linux `3.18.140` cannot mount natively. Flash the signed `a6ltedx-mindthegapps17-erofs-fix.zip` from [Releases](https://github.com/ReQoRB/lineage-24.0-a6ltedx/releases) right after MindTheGapps 17.0 to extract GMS cleanly into `/system/product/` and preserve it across future updates via `addon.d`.
-
----
