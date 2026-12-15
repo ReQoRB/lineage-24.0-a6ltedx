@@ -6,7 +6,6 @@
   <p>
     <img src="https://img.shields.io/badge/Android-17-167C80?style=for-the-badge&logo=android&logoColor=white" alt="Android 17" />
     <img src="https://img.shields.io/badge/Kernel-Linux_3.18.140-167C80?style=for-the-badge&logo=linux&logoColor=white" alt="Linux 3.18.140" />
-    <img src="https://img.shields.io/badge/SELinux-Enforcing-2EA043?style=for-the-badge" alt="SELinux Enforcing" />
   </p>
 </div>
 
